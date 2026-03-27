@@ -49,6 +49,9 @@
 @property (nonatomic, assign) BOOL isSavingMedia;
 @property (nonatomic, assign) BOOL isFetchingMedia;
 
+@property (nonatomic, assign) BOOL hasScrollToBottom;
+@property (nonatomic, assign) BOOL hasHandleAfterViewDidLayoutSubviews;
+
 @end
 
 static CGSize AssetGridThumbnailSize;
@@ -449,6 +452,12 @@ static CGFloat itemMargin = 5;
     if (tzImagePickerVc.photoPickerPageDidLayoutSubviewsBlock) {
         tzImagePickerVc.photoPickerPageDidLayoutSubviewsBlock(_collectionView, _bottomToolBar, _previewButton, _originalPhotoButton, _originalPhotoLabel, _doneButton, _numberImageView, _numberLabel, _divideLine);
     }
+
+    if (self.hasScrollToBottom && !self.hasHandleAfterViewDidLayoutSubviews && self.isFirstAppear) {
+        self.hasHandleAfterViewDidLayoutSubviews = YES;
+        _shouldScrollToBottom = YES;
+        [self scrollCollectionViewToBottom];
+    }
 }
 
 #pragma mark - Notification
@@ -503,6 +512,7 @@ static CGFloat itemMargin = 5;
         __block BOOL havenotShowAlert = YES;
         [TZImageManager manager].shouldFixOrientation = YES;
         __block UIAlertController *alertView;
+        TZPICKER_LOG_I(@"[BUTTON] Fetch Photo assets count: %ld. %@", assets.count, assets);
         for (NSInteger i = 0; i < tzImagePickerVc.selectedModels.count; i++) {
             TZAssetModel *model = tzImagePickerVc.selectedModels[i];
             TZImageRequestOperation *operation = [[TZImageRequestOperation alloc] initWithAsset:model.asset completion:^(UIImage * _Nonnull photo, NSDictionary * _Nonnull info, BOOL isDegraded) {
@@ -516,8 +526,15 @@ static CGFloat itemMargin = 5;
                 if (info)  [infoArr replaceObjectAtIndex:i withObject:info];
                 [assets replaceObjectAtIndex:i withObject:model.asset];
                 
-                for (id item in photos) { if ([item isKindOfClass:[NSNumber class]]) return; }
+                for (id item in photos) {
+                    if ([item isKindOfClass:[NSNumber class]]) {
+                        NSUInteger index = [photos indexOfObject:item];
+                        TZPICKER_LOG_I(@"[BUTTON] Continue waite for fetching Photo ... cause [%ld] is not completed.", index);
+                        return;
+                    }
+                }
                 
+                TZPICKER_LOG_I(@"[BUTTON] Fetch Photo Done: %@. %@. %@", photos, infoArr, alertView);
                 if (havenotShowAlert && alertView) {
                     [alertView dismissViewControllerAnimated:YES completion:^{
                         alertView = nil;
@@ -546,6 +563,7 @@ static CGFloat itemMargin = 5;
 }
 
 - (void)didGetAllPhotos:(NSArray *)photos assets:(NSArray *)assets infoArr:(NSArray *)infoArr {
+    TZPICKER_LOG_I(@"[BUTTON] Fetch Media Done: %@. %@. %@", photos, infoArr, assets);
     TZImagePickerController *tzImagePickerVc = (TZImagePickerController *)self.navigationController;
     [tzImagePickerVc hideProgressHUD];
     _doneButton.enabled = YES;
@@ -972,7 +990,11 @@ static CGFloat itemMargin = 5;
     if (tzImagePickerVc.sortAscendingByModificationDate) {
         item = [self getAllCellCount] - 1;
     }
-    [self->_collectionView scrollToItemAtIndexPath:[NSIndexPath indexPathForItem:item inSection:0] atScrollPosition:UICollectionViewScrollPositionBottom animated:NO];
+    self.hasScrollToBottom = YES;
+    NSInteger totalItem = [self->_collectionView numberOfItemsInSection:0];
+    if (item < totalItem) {
+        [self->_collectionView scrollToItemAtIndexPath:[NSIndexPath indexPathForItem:item inSection:0] atScrollPosition:UICollectionViewScrollPositionBottom animated:NO];
+    }
     self->_shouldScrollToBottom = NO;
     self->_collectionView.hidden = NO;
 }

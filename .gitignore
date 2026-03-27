@@ -29,3 +29,6 @@ DerivedData
 .DS_Store
 .idea/
 
+Products/Release-*
+
+

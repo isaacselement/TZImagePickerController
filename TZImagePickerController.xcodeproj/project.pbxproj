@@ -9,6 +9,9 @@
 /* Begin PBXBuildFile section */
 		0080F0DE2F728A7D00368EB4 /* TZImagePickerController.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 0080F0DD2F728A7D00368EB4 /* TZImagePickerController.bundle */; };
 		0080F0E02F728B2E00368EB4 /* TZImagePickerController.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 0080F0DF2F728B2E00368EB4 /* TZImagePickerController.bundle */; };
+		0080F0E32F729B4500368EB4 /* TZPickerLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 0080F0E22F729B4500368EB4 /* TZPickerLogger.m */; };
+		0080F0E42F729B4500368EB4 /* TZPickerLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 0080F0E22F729B4500368EB4 /* TZPickerLogger.m */; };
+		0080F0E52F729B4500368EB4 /* TZPickerLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = 0080F0E12F729B4500368EB4 /* TZPickerLogger.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		441B78D32BBD7E0300A1CB09 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 441B78D22BBD7E0300A1CB09 /* PrivacyInfo.xcprivacy */; };
 		441B78D42BBD7E0300A1CB09 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 441B78D22BBD7E0300A1CB09 /* PrivacyInfo.xcprivacy */; };
 		441B78D52BBD7E0300A1CB09 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 441B78D22BBD7E0300A1CB09 /* PrivacyInfo.xcprivacy */; };
@@ -126,6 +129,8 @@
 /* Begin PBXFileReference section */
 		0080F0DD2F728A7D00368EB4 /* TZImagePickerController.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; name = TZImagePickerController.bundle; path = TZImagePickerController/Resources/TZImagePickerController.bundle; sourceTree = "<group>"; };
 		0080F0DF2F728B2E00368EB4 /* TZImagePickerController.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; name = TZImagePickerController.bundle; path = TZImagePickerController/Resources/TZImagePickerController.bundle; sourceTree = "<group>"; };
+		0080F0E12F729B4500368EB4 /* TZPickerLogger.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TZPickerLogger.h; sourceTree = "<group>"; };
+		0080F0E22F729B4500368EB4 /* TZPickerLogger.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TZPickerLogger.m; sourceTree = "<group>"; };
 		441B78D22BBD7E0300A1CB09 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		570A348B26D7275C000EEF2E /* Photos.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Photos.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX11.1.sdk/System/Library/Frameworks/Photos.framework; sourceTree = DEVELOPER_DIR; };
 		570A348D26D72762000EEF2E /* PhotosUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PhotosUI.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX11.1.sdk/System/iOSSupport/System/Library/Frameworks/PhotosUI.framework; sourceTree = DEVELOPER_DIR; };
@@ -364,6 +369,8 @@
 				B662C36E2662914D006A672A /* TZVideoEditedPreviewController.m */,
 				6DD050291DF659ED0057C78D /* TZProgressView.h */,
 				6DD0502A1DF659ED0057C78D /* TZProgressView.m */,
+				0080F0E12F729B4500368EB4 /* TZPickerLogger.h */,
+				0080F0E22F729B4500368EB4 /* TZPickerLogger.m */,
 				57DD378826D61592005090FF /* TZAuthLimitedFooterTipView.h */,
 				57DD378926D61592005090FF /* TZAuthLimitedFooterTipView.m */,
 				90CE84AC1C3A89EF003D0779 /* TZImageManager.h */,
@@ -436,6 +443,7 @@
 				9F763A741FA0741D00D9E526 /* TZGifPhotoPreviewController.h in Headers */,
 				9005E2B5257A462E002A8682 /* UIView+TZLayout.h in Headers */,
 				9F763A761FA0741D00D9E526 /* TZImageManager.h in Headers */,
+				0080F0E52F729B4500368EB4 /* TZPickerLogger.h in Headers */,
 				908D115A2887ED8000DD212E /* TZLocationManager.h in Headers */,
 				9F763A711FA0741D00D9E526 /* TZPhotoPreviewController.h in Headers */,
 				9F763A721FA0741D00D9E526 /* TZPhotoPreviewCell.h in Headers */,
@@ -628,6 +636,7 @@
 				900EEFFE1C2BD58B00EA709B /* TZPhotoPickerController.m in Sources */,
 				900EF0021C2BD7E400EA709B /* TZAssetCell.m in Sources */,
 				6DD0502B1DF659ED0057C78D /* TZProgressView.m in Sources */,
+				0080F0E32F729B4500368EB4 /* TZPickerLogger.m in Sources */,
 				6D32B9BD1CD83640005CE1E0 /* LxGridViewFlowLayout.m in Sources */,
 				57DD378A26D61592005090FF /* TZAuthLimitedFooterTipView.m in Sources */,
 				6D4608311DFFC60D004FB009 /* TZGifPhotoPreviewController.m in Sources */,
@@ -688,6 +697,7 @@
 				9F763A621FA072E500D9E526 /* TZImageManager.m in Sources */,
 				9F763A641FA072E500D9E526 /* TZImageCropManager.m in Sources */,
 				9F763A6A1FA072E500D9E526 /* NSBundle+TZImagePicker.m in Sources */,
+				0080F0E42F729B4500368EB4 /* TZPickerLogger.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -951,6 +961,7 @@
 		9F763A4B1FA071D000D9E526 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD)";
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -992,6 +1003,7 @@
 		9F763A4C1FA071D000D9E526 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD)";
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
